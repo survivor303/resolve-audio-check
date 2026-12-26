@@ -14,6 +14,8 @@
 #   ./resolve-audio-check.sh            # check only
 #   ./resolve-audio-check.sh --launch   # check, then start Resolve if OK
 #
+# Set RESOLVE_BIN if Resolve is not at /opt/resolve/bin/resolve.
+#
 # Exit codes: 0 = input source present, 1 = no input source, 2 = cannot check.
 
 set -u
@@ -32,9 +34,10 @@ if [ -z "$sources" ]; then
 NO INPUT SOURCE — Resolve audio will most likely be silent.
 
 PipeWire currently has no enabled recording device (only .monitor sources).
-Fix: in KDE sound settings, give any audio device an input/duplex profile
-(e.g. Creative BT-W5: "Analog stereo output + Mono input") — no microphone
-needs to be connected — then start Resolve again.
+Fix: in your desktop sound settings (KDE, GNOME, ...), give any audio
+device an input/duplex profile (for example "Analog stereo output +
+Mono input") — no microphone needs to be connected — then start Resolve
+again.
 EOF
     exit 1
 fi
@@ -55,7 +58,7 @@ fi
 
 if [ "${1:-}" = "--launch" ]; then
     echo "Starting DaVinci Resolve…"
-    exec /opt/resolve/bin/resolve
+    exec "${RESOLVE_BIN:-/opt/resolve/bin/resolve}"
 fi
 
 exit 0

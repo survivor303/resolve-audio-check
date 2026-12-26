@@ -26,11 +26,11 @@ What makes this hard to diagnose:
 
 ## The fix
 
-Enable an input or duplex profile on any audio device in your sound
-settings, even if no microphone is actually connected. For example, on a
-Creative BT-W5 headphone adapter, switching the profile to
-**Analog stereo output + Mono input** in KDE sound settings and restarting
-Resolve fixes it immediately.
+Enable an input or duplex profile on any audio device in your desktop
+sound settings (KDE, GNOME, or similar), even if no microphone is actually
+connected. For example, switching a headphone adapter's profile to
+**Analog stereo output + Mono input** and restarting Resolve fixes it
+immediately.
 
 ## Usage
 
@@ -52,8 +52,9 @@ Exit codes:
 
 - PipeWire with `pipewire-pulse` (for `pactl`), or check manually with
   `wpctl status`
-- DaVinci Resolve installed at `/opt/resolve/bin/resolve` (only for
-  `--launch`)
+- DaVinci Resolve (only for `--launch`; defaults to
+  `/opt/resolve/bin/resolve`, override with the `RESOLVE_BIN` environment
+  variable)
 
 ## Background
 
